@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Jawiza Pro — Msaidizi wa Duka na Afya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg: #0B0F14;
+            --panel: #141A21;
+            --panel-2: #1B232C;
+            --line: rgba(255,255,255,0.08);
+            --gold: #D4A24E;
+            --gold-soft: rgba(212,162,78,0.15);
+            --green: #3DBE7A;
+            --green-soft: rgba(61,190,122,0.14);
+            --red: #E2574C;
+            --red-soft: rgba(226,87,76,0.14);
+            --text: #ECEFF2;
+            --text-dim: #8C97A3;
+            --text-faint: #5B6670;
+            --blue: #00d4ff;
+            --purple: #b44dff;
+            --shadow: 0 0 30px rgba(0,200,255,0.1);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 10px;
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .disp { font-family: 'Space Grotesk', sans-serif; }
+
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+        .wrap { max-width: 1320px; margin: 0 auto; }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-mark {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--gold), #8a6a2f);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Space Grotesk'; font-weight: 700; color: #1a1305; font-size: 16px;
+        }
+        .brand-name { font-family: 'Space Grotesk'; font-weight: 700; font-size: 16px; }
+        .brand-sub { font-size: 9px; color: var(--text-dim); }
+        .topbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .pill-btn {
+            display: flex; align-items: center; gap: 4px;
+            background: var(--panel-2); border: 1px solid var(--line); color: var(--text-dim);
+            padding: 5px 10px; border-radius: 999px; font-size: 11px; cursor: pointer;
+            transition: all .15s ease; font-family: 'Inter'; font-weight: 500;
+        }
+        .pill-btn:hover, .pill-btn.active { border-color: var(--gold); color: var(--gold); }
+        .clock { font-family: 'JetBrains Mono'; font-size: 11px; color: var(--text-dim); }
+
+        /* ===== NAV TABS ===== */
+        .nav-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+            overflow-x: auto;
+            padding: 2px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        .nav-tab {
+            padding: 7px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-dim);
+            border: 1px solid transparent;
+            transition: all .15s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .nav-tab:hover { background: var(--panel); color: var(--text); }
+        .nav-tab.active { background: var(--panel); border-color: var(--gold); color: var(--gold); }
+        .nav-tab .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text-faint); }
+        .nav-tab.active .dot { background: var(--gold); }
+        .notif-badge {
+            background: var(--red);
+            color: #fff;
+            border-radius: 50%;
+            padding: 1px 5px;
+            font-size: 8px;
+            font-weight: 700;
+            animation: pulse-badge 1.5s infinite;
+        }
+        @keyframes pulse-badge { 0%,100%{ opacity:1; } 50%{ opacity:0.4; } }
+
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn .25s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== PANELS ===== */
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+        .panel-title { font-family: 'Space Grotesk'; font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+        .panel-sub { font-size: 11px; color: var(--text-dim); margin-bottom: 12px; }
+
+        /* ===== GRID ===== */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } .grid-3 { grid-template-columns: 1fr 1fr; } }
+
+        .stat-card {
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: border-color .15s;
+        }
+        .stat-card:hover { border-color: var(--gold); }
+        .stat-label { font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .stat-value { font-family: 'Space Grotesk'; font-size: 17px; font-weight: 700; }
+        .stat-value.green { color: var(--green); }
+        .stat-value.gold { color: var(--gold); }
+        .stat-value.red { color: var(--red); }
+        .stat-value.blue { color: var(--blue); }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            font-family: 'Inter';
+            transition: all .15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn:active { transform: scale(0.95); }
+        .btn-gold { background: var(--gold); color: #1a1305; }
+        .btn-green { background: var(--green); color: #0a2818; }
+        .btn-red { background: var(--red-soft); color: var(--red); border: 1px solid rgba(226,87,76,0.3); }
+        .btn-ghost { background: var(--panel-2); color: var(--text-dim); border: 1px solid var(--line); }
+        .btn-blue { background: var(--blue); color: #0a0e17; }
+        .btn-sm { padding: 4px 10px; font-size: 10px; }
+        .btn-block { width: 100%; justify-content: center; }
+
+        /* ===== FORMS ===== */
+        .field { margin-bottom: 10px; }
+        .field label { display: block; font-size: 10px; color: var(--text-dim); margin-bottom: 3px; font-weight: 500; }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            font-family: 'Inter';
+        }
+        .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 500px) { .field-row { grid-template-columns: 1fr; } }
+
+        /* ===== BADGES ===== */
+        .badge { padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 600; display: inline-block; }
+        .badge-paid { background: var(--green-soft); color: var(--green); }
+        .badge-unpaid { background: var(--red-soft); color: var(--red); }
+
+        /* ===== TABLES ===== */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        th { text-align: left; font-size: 9px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+        td { padding: 6px 8px; border-bottom: 1px solid var(--line); font-size: 12px; }
+        tr:last-child td { border-bottom: none; }
+
+        /* ===== RECEIPT FEED ===== */
+        .receipt-line {
+            padding: 6px 0;
+            border-bottom: 1px dotted var(--line);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .receipt-line:last-child { border-bottom: none; }
+        .receipt-line .rl-top { display: flex; justify-content: space-between; color: var(--text); }
+        .receipt-line .rl-meta { color: var(--text-faint); font-size: 10px; }
+        .receipt-line.kind-sale .rl-top { color: var(--green); }
+        .receipt-line.kind-expense .rl-top { color: var(--red); }
+        .receipt-line.kind-warn .rl-top { color: #f2c14e; }
+        .receipt-line.kind-ai .rl-top { color: var(--blue); }
+
+        /* ===== SCHEDULE ===== */
+        .sched-row {
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .sched-row.done { opacity: 0.5; }
+        .sched-row.done .sched-task { text-decoration: line-through; }
+        .sched-check {
+            width: 20px; height: 20px;
+            border-radius: 6px;
+            border: 1.5px solid var(--line);
+            flex-shrink: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--panel);
+        }
+        .sched-check.checked { background: var(--green); border-color: var(--green); }
+        .sched-task { flex: 1; font-size: 12px; }
+        .sched-time { font-family: 'JetBrains Mono'; font-size: 10px; color: var(--text-faint); }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-box {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalIn .2s ease;
+        }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .modal-head h3 { font-family: 'Space Grotesk'; font-size: 17px; font-weight: 700; }
+        .modal-close { background: var(--panel-2); border: 1px solid var(--line); width: 28px; height: 28px; border-radius: 8px; color: var(--text-dim); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+
+        /* ===== TOAST ===== */
+        #toastStack { position: fixed; bottom: 16px; right: 16px; z-index: 300; display: flex; flex-direction: column; gap: 8px; max-width: 320px; }
+        .toast {
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            animation: toastIn .25s ease;
+        }
+        .toast.warn { border-left-color: var(--red); }
+        .toast.ok { border-left-color: var(--green); }
+        @keyframes toastIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* ===== ORB ===== */
+        .orb-outer {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 35% 30%, #2a2118, #0d0a06);
+            border: 1px solid var(--line);
+            position: relative;
+            cursor: pointer;
+            margin: 0 auto 12px;
+            transition: transform .2s;
+        }
+        .orb-outer:active { transform: scale(0.95); }
+        .orb-ring {
+            position: absolute; inset: -8px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(212,162,78,0.25);
+        }
+        .orb-ring.r2 { inset: -18px; border-color: rgba(212,162,78,0.12); }
+        .orb-core {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 30%, var(--gold), #8a6a2f 70%);
+            box-shadow: 0 0 30px rgba(212,162,78,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        .orb-outer.listening .orb-core {
+            animation: pulse-listen 1.2s infinite;
+            background: radial-gradient(circle at 40% 30%, var(--green), #1f6b42 70%);
+            box-shadow: 0 0 40px rgba(61,190,122,0.5);
+        }
+        .orb-outer.speaking .orb-core {
+            animation: pulse-speak .5s infinite;
+            background: radial-gradient(circle at 40% 30%, var(--blue), #1f5a8a 70%);
+            box-shadow: 0 0 40px rgba(0,200,255,0.5);
+        }
+        @keyframes pulse-listen { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+        @keyframes pulse-speak { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.05); } }
+
+        .orb-status { text-align: center; font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
+        .orb-status.live { color: var(--gold); }
+
+        /* ===== CHIPS ===== */
+        .chips-wrap { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+        .help-chip {
+            font-size: 10px;
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            color: var(--text-faint);
+            padding: 4px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .help-chip:hover { color: var(--gold); border-color: var(--gold); }
+
+        /* ===== BODY SCAN ===== */
+        .body-scan-container {
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+        .body-svg { width: 160px; height: 240px; }
+        .body-svg svg { width: 100%; height: 100%; }
+        .pad-point {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .pad-point circle { transition: all 0.3s ease; }
+        .pad-point:hover circle { r: 12; filter: drop-shadow(0 0 10px rgba(0,200,255,0.5)); }
+        .pad-point.connected circle { fill: var(--green); r: 11; filter: drop-shadow(0 0 15px rgba(0,255,136,0.5)); }
+
+        .pad-status-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            margin-top: 8px;
+        }
+        .pad-item {
+            padding: 4px 6px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 5px;
+            border: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 9px;
+            color: var(--text-secondary);
+        }
+        .pad-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+        .pad-item.connected .dot { background: var(--green); }
+
+        .scan-progress { margin: 10px 0; }
+        .scan-progress .bar {
+            height: 4px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .scan-progress .bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--gold));
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+        .scan-progress .text {
+            text-align: center;
+            font-family: 'Space Grotesk';
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--blue);
+            margin-top: 4px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            body { padding: 6px; padding-bottom: 70px; }
+            .topbar { padding: 8px 10px; }
+            .brand-name { font-size: 14px; }
+            .brand-mark { width: 28px; height: 28px; font-size: 13px; }
+            .nav-tab { font-size: 10px; padding: 5px 10px; }
+            .panel { padding: 10px; }
+            .stat-value { font-size: 15px; }
+            .btn { font-size: 11px; padding: 6px 12px; }
+            .orb-outer { width: 80px; height: 80px; }
+            .orb-core { width: 40px; height: 40px; font-size: 18px; }
+            .body-svg { width: 130px; height: 195px; }
+            .modal-box { padding: 14px; }
+        }
+
+        /* ===== UTILITY ===== */
+        .text-center { text-align: center; }
+        .text-dim { color: var(--text-dim); }
+        .text-faint { color: var(--text-faint); }
+        .mt-8 { margin-top: 8px; }
+        .mb-8 { margin-bottom: 8px; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
+        .gap-6 { gap: 6px; }
+        .gap-10 { gap: 10px; }
+        .flex-wrap { flex-wrap: wrap; }
+
+        .empty-state { text-align: center; padding: 30px 10px; color: var(--text-faint); }
+        .empty-state i { font-size: 24px; display: block; margin-bottom: 6px; opacity: 0.5; }
+
+        /* voice dialogue */
+        .voice-dialogue {
+            background: var(--panel-2);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 8px;
+            max-height: 120px;
+            overflow-y: auto;
+            display: none;
+        }
+        .voice-dialogue.active { display: block; }
+        .voice-dialogue .line { padding: 3px 0; font-size: 12px; border-bottom: 1px solid var(--line); }
+        .voice-dialogue .line.ai { color: var(--gold); }
+        .voice-dialogue .line.user { color: var(--blue); }
+
+        .result-card {
+            background: var(--panel-2);
+            border-radius: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            margin-bottom: 6px;
+        }
+        .result-card .title { font-size: 9px; text-transform: uppercase; color: var(--text-dim); letter-spacing: 0.5px; }
+        .result-card .content { font-size: 12px; line-height: 1.5; margin-top: 4px; }
+        .result-card .content ul { list-style: none; padding: 0; }
+        .result-card .content ul li { padding: 2px 0 2px 14px; position: relative; font-size: 11px; }
+        .result-card .content ul li::before { content: '▸'; position: absolute; left: 0; color: var(--blue); }
+        .highlight-gold { color: var(--gold); }
+        .highlight-blue { color: var(--blue); }
+        .highlight-green { color: var(--green); }
+        .highlight-red { color: var(--red); }
+    </style>
+</head>
+<body>
+
+<div id="toastStack"></div>
+
+<div class="wrap">
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="topbar">
+        <div class="brand">
+            <div class="brand-mark">J</div>
+            <div>
+                <div class="brand-name">Jawiza Pro</div>
+                <div class="brand-sub">Duka • Afya • Fedha</div>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <div class="clock mono" id="clockDisplay">--:--:--</div>
+            <button class="pill-btn" onclick="toggleVoicePanel()">🎤 Sauti</button>
+            <button class="pill-btn" onclick="showPage('home')">🏠</button>
+        </div>
+    </div>
+
+    <!-- ===== VOICE PANEL ===== -->
+    <div class="panel" id="voicePanel" style="display:none; padding:10px;">
+        <div class="flex-between">
+            <span style="font-size:12px; font-weight:600;">🎤 Mipangilio ya Sauti</span>
+            <button class="btn btn-ghost btn-sm" onclick="testVoice()">Jaribu</button>
+        </div>
+        <div class="field-row" style="margin-top:6px;">
+            <div class="field" style="margin-bottom:0;">
+                <label>Sauti</label>
+                <select id="voiceSelect" onchange="onVoiceChange(this.value)" style="font-size:11px; padding:4px 8px;"></select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+                <label>Mwendo</label>
+                <input type="range" id="voiceRateInput" min="0.7" max="1.3" step="0.05" value="0.95" oninput="onRateChange(this.value)" style="padding:0;">
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== NAV TABS ===== -->
+    <div class="nav-tabs">
+        <div class="nav-tab active" data-page="home" onclick="showPage('home')"><span class="dot"></span>Nyumbani</div>
+        <div class="nav-tab" data-page="biashara" onclick="showPage('biashara')"><span class="dot"></span>📊 Biashara</div>
+        <div class="nav-tab" data-page="afya" onclick="showPage('afya')"><span class="dot"></span>🩺 Afya</div>
+        <div class="nav-tab" data-page="malipo" onclick="showPage('malipo')"><span class="dot"></span>💰 Malipo</div>
+        <div class="nav-tab" data-page="ratiba" onclick="showPage('ratiba')"><span class="dot"></span>📋 Ratiba</div>
+        <div class="nav-tab" data-page="wagonjwa" onclick="showPage('wagonjwa')"><span class="dot"></span>👤 Wagonjwa</div>
+    </div>
+
+    <!-- ================= HOME PAGE ================= -->
+    <div class="page active" id="page-home">
+        <div class="panel" style="text-align:center; padding:20px;">
+            <div class="orb-outer" id="orbButton" onclick="toggleListening()">
+                <div class="orb-ring"></div>
+                <div class="orb-ring r2"></div>
+                <div class="orb-core">⚡</div>
+            </div>
+            <div class="orb-status" id="orbStatus">Bofya kuongea na Jawiza</div>
+            <div class="text-dim" style="font-size:11px;">Sema: "uza", "matumizi", "scan", "ripoti", "ongeza kazi"</div>
+            <div class="typebar" style="display:flex; gap:6px; margin-top:10px; max-width:400px; margin-left:auto; margin-right:auto;">
+                <input type="text" id="commandInput" placeholder="Andika amri..." style="flex:1; background:var(--panel-2); border:1px solid var(--line); color:var(--text); padding:8px 12px; border-radius:8px; font-size:13px; outline:none;">
+                <button onclick="submitTypedCommand()" class="btn btn-gold" style="padding:8px 16px;">Tuma</button>
+            </div>
+            <div class="chips-wrap">
+                <div class="help-chip" onclick="fillExample('uza chupa 2 kwa Juma')">uza chupa 2</div>
+                <div class="help-chip" onclick="fillExample('matumizi mafuta 5000')">matumizi 5000</div>
+                <div class="help-chip" onclick="fillExample('scan Neema Aprili')">scan</div>
+                <div class="help-chip" onclick="fillExample('ripoti ya leo')">ripoti</div>
+                <div class="help-chip" onclick="fillExample('ongeza kazi piga simu')">ongeza kazi</div>
+            </div>
+            <div class="voice-dialogue" id="voiceDialogue">
+                <div style="font-size:10px; color:var(--text-faint);">Mazungumzo:</div>
+                <div id="dialogueContent"></div>
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div class="stat-card" onclick="showPage('biashara')">
+                <div class="stat-label">Mauzo Leo</div>
+                <div class="stat-value green" id="statMauzo">Tsh 0</div>
+            </div>
+            <div class="stat-card" onclick="showPage('biashara')">
+                <div class="stat-label">Matumizi Leo</div>
+                <div class="stat-value gold" id="statMatumizi">Tsh 0</div>
+            </div>
+            <div class="stat-card" onclick="showPage('afya')">
+                <div class="stat-label">Wagonjwa</div>
+                <div class="stat-value blue" id="statPatients">0</div>
+            </div>
+        </div>
+
+        <div class="panel" style="padding:10px;">
+            <div class="flex-between">
+                <span style="font-size:12px; font-weight:600;">📜 Shughuli za Hivi Karibuni</span>
+                <span style="font-size:10px; color:var(--text-faint);" id="feedCount">0</span>
+            </div>
+            <div id="feedBody" style="max-height:160px; overflow-y:auto; margin-top:6px;">
+                <div class="receipt-empty" style="padding:10px 0; font-size:12px;">Hakuna shughuli bado.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= BIASHARA PAGE ================= -->
+    <div class="page" id="page-biashara">
+        <div class="panel">
+            <div class="flex-between">
+                <div>
+                    <div class="panel-title">📊 Biashara</div>
+                    <div class="panel-sub">Mauzo, matumizi, na stoki</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn btn-gold btn-sm" onclick="openModal('saleModal')">➕ Mauzo</button>
+                    <button class="btn btn-ghost btn-sm" onclick="openModal('expenseModal')">💸 Matumizi</button>
+                    <button class="btn btn-ghost btn-sm" onclick="openModal('stockModal')">📦 Stoki</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div class="stat-card"><div class="stat-label">Jumla ya Mauzo</div><div class="stat-value green" id="totalSales">Tsh 0</div></div>
+            <div class="stat-card"><div class="stat-label">Jumla ya Matumizi</div><div class="stat-value gold" id="totalExpenses">Tsh 0</div></div>
+            <div class="stat-card"><div class="stat-label">Faida Halisi</div><div class="stat-value" id="totalProfit" style="color:var(--blue);">Tsh 0</div></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title" style="font-size:13px;">📋 Mauzo</div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>#</th><th>Mteja</th><th>Bidhaa</th><th>Jumla</th><th>Hali</th><th></th></tr></thead>
+                    <tbody id="salesTableBody"></tbody>
+                </table>
+            </div>
+            <div class="empty-state" id="salesEmpty" style="display:none; padding:10px;">Hakuna mauzo</div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title" style="font-size:13px;">💸 Matumizi</div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Tarehe</th><th>Maelezo</th><th>Kiasi</th><th></th></tr></thead>
+                    <tbody id="expenseTableBody"></tbody>
+                </table>
+            </div>
+            <div class="empty-state" id="expenseEmpty" style="display:none; padding:10px;">Hakuna matumizi</div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title" style="font-size:13px;">📦 Stoki</div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Bidhaa</th><th>Idadi</th><th>Bei</th><th></th></tr></thead>
+                    <tbody id="stockTableBody"></tbody>
+                </table>
+            </div>
+            <div class="empty-state" id="stockEmpty" style="display:none; padding:10px;">Hakuna stoki</div>
+        </div>
+    </div>
+
+    <!-- ================= AFYA PAGE ================= -->
+    <div class="page" id="page-afya">
+        <div class="panel">
+            <div class="flex-between">
+                <div>
+                    <div class="panel-title">🩺 Electrobolism</div>
+                    <div class="panel-sub">Kipimo cha afya kwa zodiak na uchambuzi</div>
+                </div>
+                <button class="btn btn-blue btn-sm" onclick="resetHealthScan()">🔄 Kipimo Kipya</button>
+            </div>
+
+            <!-- Pad Placement -->
+            <div id="healthStepPads">
+                <div style="font-size:12px; font-weight:500; margin-bottom:6px;">Weka Padi kwenye Mwili: <span id="padCount">0/6</span></div>
+                <div class="body-scan-container">
+                    <div class="body-svg">
+                        <svg viewBox="0 0 160 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="80" cy="120" rx="48" ry="90" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="rgba(255,255,255,0.02)"/>
+                            <circle cx="80" cy="35" r="22" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="rgba(255,255,255,0.02)"/>
+                            <g class="pad-point" data-pad="head" onclick="togglePad('head')">
+                                <circle cx="80" cy="35" r="7" fill="var(--red)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+                                <text x="80" y="28" text-anchor="middle" font-size="5" fill="rgba(255,255,255,0.3)">KICHWA</text>
+                            </g>
+                            <g class="pad-point" data-pad="leftShoulder" onclick="togglePad('leftShoulder')">
+                                <circle cx="42" cy="85" r="7" fill="var(--red)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+                                <text x="32" y="78" text-anchor="middle" font-size="4" fill="rgba(255,255,255,0.3)">BE-</text>
+                                <text x="32" y="83" text-anchor="middle" font-size="4" fill="rgba(255,255,255,0.3)">GA</text>
+                            </g>
+                            <g class="pad-point" data-pad="rightShoulder" onclick="togglePad('rightShoulder')">
+                                <circle cx="118" cy="85" r="7" fill="var(--red)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+                                <text x="128" y="78" text-anchor="middle" font-size="4" fill="rgba(255,255,255,0.3)">BE-</text>
+                                <text x="128" y="83" text-anchor="middle" font-size="4" fill="rgba(255,255,255,0.3)">GA</text>
+                            </g>
+                            <g class="pad-point" data-pad="stomach" onclick="togglePad('stomach')">
+                                <circle cx="80" cy="130" r="7" fill="var(--red)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+                                <text x="80" y="120" text-anchor="middle" font-size="5" fill="rgba(255,255,255,0.3)">TUMBO</text>
+                            </g>
+                            <g class="pad-point" data-pad="leftLeg" onclick="togglePad('leftLeg')">
+                                <circle cx="55" cy="185" r="7" fill="var(--red)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+                                <text x="48" y="177" text-anchor="middle" font-size="4" fill="rgba(255,255,255,0.3)">MGUU</text>
+                            </g>
+                            <g class="pad-point" data-pad="rightLeg" onclick="togglePad('rightLeg')">
+                                <circle cx="105" cy="185" r="7" fill="var(--red)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+                                <text x="112" y="177" text-anchor="middle" font-size="4" fill="rgba(255,255,255,0.3)">MGUU</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div class="pad-status-grid">
+                    <div class="pad-item" id="padHead"><span class="dot"></span>Kichwa</div>
+                    <div class="pad-item" id="padLeftShoulder"><span class="dot"></span>Bega K</div>
+                    <div class="pad-item" id="padRightShoulder"><span class="dot"></span>Bega R</div>
+                    <div class="pad-item" id="padStomach"><span class="dot"></span>Tumbo</div>
+                    <div class="pad-item" id="padLeftLeg"><span class="dot"></span>Mguu K</div>
+                    <div class="pad-item" id="padRightLeg"><span class="dot"></span>Mguu R</div>
+                </div>
+                <button class="btn btn-blue btn-block" id="btnConnectPads" onclick="confirmPadsHealth()" disabled style="margin-top:8px;">🔗 CONNECT PADI</button>
+            </div>
+
+            <!-- Patient Info -->
+            <div id="healthStepInfo" style="display:none;">
+                <div class="field-row">
+                    <div class="field"><label>Jina Kamili</label><input type="text" id="healthName" placeholder="Neema Ally" value="Neema Ally"></div>
+                    <div class="field"><label>Tarehe ya Kuzaliwa</label><input type="date" id="healthDob" value="2001-04-15"></div>
+                </div>
+                <div class="field-row">
+                    <div class="field"><label>Mwezi wa Kuzaliwa</label>
+                        <select id="healthMonth">
+                            <option value="1">Januari</option><option value="2">Februari</option><option value="3">Machi</option>
+                            <option value="4" selected>Aprili</option><option value="5">Mei</option><option value="6">Juni</option>
+                            <option value="7">Julai</option><option value="8">Agosti</option><option value="9">Septemba</option>
+                            <option value="10">Oktoba</option><option value="11">Novemba</option><option value="12">Desemba</option>
+                        </select>
+                    </div>
+                    <div class="field"><label>Jinsia</label>
+                        <select id="healthGender"><option value="M">Me</option><option value="F" selected>Ke</option></select>
+                    </div>
+                </div>
+                <div class="field"><label>Simu</label><input type="text" id="healthPhone" value="0712345678"></div>
+                <div class="field"><label>Historia ya Ugonjwa</label><textarea id="healthHistory" rows="2">Hakuna historia maalum</textarea></div>
+                <button class="btn btn-gold btn-block" onclick="startHealthScan()">🔬 SCAN MWILI</button>
+            </div>
+
+            <!-- Scanning -->
+            <div id="healthStepScan" style="display:none; text-align:center; padding:10px 0;">
+                <div style="font-size:48px; margin-bottom:10px;">🧬</div>
+                <div class="scan-progress">
+                    <div class="bar"><div class="fill" id="scanFill" style="width:0%;"></div></div>
+                    <div class="text" id="scanPercent">0%</div>
+                </div>
+                <div id="scanLog" style="font-size:11px; color:var(--text-dim); max-height:80px; overflow-y:auto; text-align:left; background:rgba(0,0,0,0.2); border-radius:6px; padding:6px 10px; margin-top:6px;"></div>
+                <button class="btn btn-red btn-sm" onclick="cancelHealthScan()" style="margin-top:8px;">❌ Ghairi</button>
+            </div>
+
+            <!-- Results -->
+            <div id="healthStepResults" style="display:none;">
+                <div id="healthResultsContainer"></div>
+                <div class="flex-between" style="margin-top:10px;">
+                    <button class="btn btn-ghost btn-sm" onclick="showPage('wagonjwa')">👤 Wagonjwa</button>
+                    <button class="btn btn-gold btn-sm" onclick="saveHealthPatient()">💾 Hifadhi</button>
+                    <button class="btn btn-blue btn-sm" onclick="resetHealthScan()">🔄 Mpya</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MALIPO PAGE ================= -->
+    <div class="page" id="page-malipo">
+        <div class="panel">
+            <div class="panel-title">💰 Mfumo wa Malipo</div>
+            <div class="panel-sub">M-Pesa, kodi, na risiti za kielektroniki</div>
+        </div>
+
+        <div class="panel">
+            <div style="font-size:13px; font-weight:600; margin-bottom:6px;">🧾 TIN na Usajili</div>
+            <div class="field-row">
+                <div class="field"><label>Jina la Biashara</label><input type="text" id="bizName" placeholder="Duka Langu" value="Duka Langu"></div>
+                <div class="field"><label>Namba ya NIDA</label><input type="text" id="bizNida" placeholder="NIDA-XXX" value="NIDA-12345"></div>
+            </div>
+            <div class="field-row">
+                <div class="field"><label>Namba ya M-Pesa</label><input type="text" id="bizMpesa" placeholder="0712345678" value="0712345678"></div>
+                <div class="field"><label>Aina ya Biashara</label>
+                    <select id="bizType"><option>Maduka</option><option>Mama Lishe</option><option>Saluni</option><option>Wauzaji Mitandaoni</option></select>
+                </div>
+            </div>
+            <button class="btn btn-gold btn-block" onclick="registerBusiness()">📋 Sajili Biashara</button>
+        </div>
+
+        <div class="panel">
+            <div style="font-size:13px; font-weight:600; margin-bottom:6px;">💳 Kadi za Malipo</div>
+            <div id="paymentCards" style="display:flex; flex-wrap:wrap; gap:8px;">
+                <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px 14px; flex:1; min-width:100px; text-align:center;">
+                    <div style="font-size:10px; color:var(--text-dim);">M-Pesa</div>
+                    <div style="font-size:14px; font-weight:700;">****5678</div>
+                    <div style="font-size:9px; color:var(--green);">✓ Imethibitishwa</div>
+                </div>
+                <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px 14px; flex:1; min-width:100px; text-align:center;">
+                    <div style="font-size:10px; color:var(--text-dim);">Tigo-Pesa</div>
+                    <div style="font-size:14px; font-weight:700;">****9012</div>
+                    <div style="font-size:9px; color:var(--gold);">Inasubiri</div>
+                </div>
+            </div>
+            <button class="btn btn-ghost btn-sm btn-block" style="margin-top:8px;" onclick="addPaymentCard()">➕ Ongeza Kadi</button>
+        </div>
+
+        <div class="panel">
+            <div style="font-size:13px; font-weight:600; margin-bottom:6px;">📊 Makadirio ya Kodi</div>
+            <div id="taxEstimate" style="padding:10px; background:var(--panel-2); border-radius:8px; border:1px solid var(--line);">
+                <div class="flex-between"><span>Mauzo ya Mwezi:</span><span id="taxSales">Tsh 0</span></div>
+                <div class="flex-between"><span>Kodi Inayokadiriwa (5%):</span><span id="taxAmount" style="color:var(--gold);">Tsh 0</span></div>
+                <div class="flex-between" style="margin-top:4px; padding-top:4px; border-top:1px solid var(--line);"><span>Hali:</span><span id="taxStatus" style="color:var(--green);">✓ Halali</span></div>
+            </div>
+            <button class="btn btn-blue btn-block" style="margin-top:8px;" onclick="generateControlNumber()">🔢 Generate Control Number</button>
+        </div>
+    </div>
+
+    <!-- ================= RATIBA PAGE ================= -->
+    <div class="page" id="page-ratiba">
+        <div class="panel">
+            <div class="flex-between">
+                <div>
+                    <div class="panel-title">📋 Ratiba ya Leo</div>
+                    <div class="panel-sub">Panga kazi zako — Jawiza atakukumbusha</div>
+                </div>
+                <button class="btn btn-gold btn-sm" onclick="openModal('scheduleModal')">➕ Ongeza Kazi</button>
+            </div>
+            <div id="scheduleList"></div>
+            <div class="empty-state" id="scheduleEmpty" style="display:none;">Hakuna kazi leo</div>
+        </div>
+
+        <div class="panel">
+            <div class="flex-between">
+                <div>
+                    <div class="panel-title">🎯 Malengo Yangu</div>
+                    <div class="panel-sub">Jawiza atakukumbusha mpaka uyakamilishe</div>
+                </div>
+                <button class="btn btn-gold btn-sm" onclick="openModal('goalModal')">➕ Lengo</button>
+            </div>
+            <div id="goalsList"></div>
+            <div class="empty-state" id="goalsEmpty" style="display:none;">Hakuna malengo</div>
+        </div>
+    </div>
+
+    <!-- ================= WAGONJWA PAGE ================= -->
+    <div class="page" id="page-wagonjwa">
+        <div class="panel">
+            <div class="flex-between">
+                <div>
+                    <div class="panel-title">👤 Wagonjwa</div>
+                    <div class="panel-sub">Kumbukumbu za wagonjwa wote</div>
+                </div>
+                <button class="btn btn-blue btn-sm" onclick="showPage('afya')">🩺 Kipimo Kipya</button>
+            </div>
+            <div id="patientList"></div>
+            <div class="empty-state" id="patientEmpty" style="display:none;">Hakuna wagonjwa bado</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ============ MODALS ============ -->
+<!-- Sale Modal -->
+<div class="modal-overlay" id="saleModal">
+    <div class="modal-box">
+        <div class="modal-head"><h3>Mauzo Mapya</h3><button class="modal-close" onclick="closeModal('saleModal')">✕</button></div>
+        <div class="field"><label>Jina la Mteja</label><input type="text" id="saleCustomer" placeholder="Juma Hassan"></div>
+        <div class="field"><label>Bidhaa</label><input type="text" id="saleItem" placeholder="chupa"></div>
+        <div class="field-row">
+            <div class="field"><label>Idadi</label><input type="number" id="saleQty" value="1"></div>
+            <div class="field"><label>Bei</label><input type="number" id="salePrice" placeholder="3000"></div>
+        </div>
+        <div class="field"><label>Hali ya Malipo</label>
+            <select id="saleStatus"><option value="paid">Imelipiwa</option><option value="unpaid">Haijalipiwa</option></select>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+            <button class="btn btn-ghost" onclick="closeModal('saleModal')">Ghairi</button>
+            <button class="btn btn-gold" onclick="confirmSale()">Kamilisha</button>
+        </div>
+    </div>
+</div>
+
+<!-- Expense Modal -->
+<div class="modal-overlay" id="expenseModal">
+    <div class="modal-box">
+        <div class="modal-head"><h3>Matumizi Mapya</h3><button class="modal-close" onclick="closeModal('expenseModal')">✕</button></div>
+        <div class="field"><label>Maelezo</label><input type="text" id="expenseDesc" placeholder="mafuta ya gari"></div>
+        <div class="field"><label>Kiasi (Tsh)</label><input type="number" id="expenseAmount" placeholder="5000"></div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+            <button class="btn btn-ghost" onclick="closeModal('expenseModal')">Ghairi</button>
+            <button class="btn btn-gold" onclick="confirmExpense()">Hifadhi</button>
+        </div>
+    </div>
+</div>
+
+<!-- Stock Modal -->
+<div class="modal-overlay" id="stockModal">
+    <div class="modal-box">
+        <div class="modal-head"><h3>Bidhaa Mpya</h3><button class="modal-close" onclick="closeModal('stockModal')">✕</button></div>
+        <div class="field"><label>Jina la Bidhaa</label><input type="text" id="stockName" placeholder="sementi"></div>
+        <div class="field-row">
+            <div class="field"><label>Idadi</label><input type="number" id="stockQty" value="10"></div>
+            <div class="field"><label>Bei</label><input type="number" id="stockPrice" placeholder="15000"></div>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+            <button class="btn btn-ghost" onclick="closeModal('stockModal')">Ghairi</button>
+            <button class="btn btn-gold" onclick="confirmStock()">Ongeza</button>
+        </div>
+    </div>
+</div>
+
+<!-- Schedule Modal -->
+<div class="modal-overlay" id="scheduleModal">
+    <div class="modal-box">
+        <div class="modal-head"><h3>Kazi Mpya</h3><button class="modal-close" onclick="closeModal('scheduleModal')">✕</button></div>
+        <div class="field"><label>Kazi</label><input type="text" id="schedTask" placeholder="piga simu mzabuni"></div>
+        <div class="field"><label>Muda (hiari)</label><input type="time" id="schedTime"></div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+            <button class="btn btn-ghost" onclick="closeModal('scheduleModal')">Ghairi</button>
+            <button class="btn btn-gold" onclick="confirmSchedule()">Ongeza</button>
+        </div>
+    </div>
+</div>
+
+<!-- Goal Modal -->
+<div class="modal-overlay" id="goalModal">
+    <div class="modal-box">
+        <div class="modal-head"><h3>Lengo Jipya</h3><button class="modal-close" onclick="closeModal('goalModal')">✕</button></div>
+        <div class="field"><label>Lengo</label><input type="text" id="goalName" placeholder="kujenga nyumba"></div>
+        <div class="field"><label>Tarehe ya Lengo</label><input type="date" id="goalDeadline"></div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+            <button class="btn btn-ghost" onclick="closeModal('goalModal')">Ghairi</button>
+            <button class="btn btn-gold" onclick="confirmGoal()">Ongeza Lengo</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============ MODAL: Receipt ============ -->
+<div class="modal-overlay" id="receiptModal">
+    <div class="modal-box">
+        <div class="modal-head"><h3>🧾 Risiti</h3><button class="modal-close" onclick="closeModal('receiptModal')">✕</button></div>
+        <div id="receiptContent" style="background:#fff; color:#111; padding:16px; border-radius:8px; font-family:'Courier New',monospace; font-size:11px;"></div>
+        <div style="display:flex; gap:8px; justify-content:center; margin-top:12px;">
+            <button class="btn btn-ghost" onclick="closeModal('receiptModal')">Funga</button>
+            <button class="btn btn-gold" onclick="printReceipt()">🖨️ Chapisha</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // JAWIZA PRO - FULL APPLICATION
+    // Combines: Shop Assistant + Health Scanner + Payment System
+    // ============================================================
+
+    // ===== STATE =====
+    const STORAGE_KEY = 'jawiza_pro_state';
+
+    function defaultState() {
+        return {
+            stocks: { 'chupa': { idadi: 20, bei: 3000 }, 'sementi': { idadi: 50, bei: 15000 } },
+            sales: [],
+            expenses: [],
+            patients: [],
+            schedule: [],
+            goals: [],
+            settings: { voiceURI: null, voiceRate: 0.95 },
+            saleCounter: 1000,
+            activityLog: [],
+            totalRevenue: 0
+        };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return defaultState();
+            const parsed = JSON.parse(raw);
+            return Object.assign(defaultState(), parsed);
+        } catch (e) { return defaultState(); }
+    }
+
+    function saveState() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) { console.warn('Save failed', e); }
+    }
+
+    // ===== UTILITY =====
+    function fmtMoney(n) { return (Math.round(n || 0)).toLocaleString('en-US'); }
+    function todayKey() { return new Date().toISOString().slice(0, 10); }
+    function nowISO() { return new Date().toISOString(); }
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+    function isToday(iso) { return iso.slice(0, 10) === todayKey(); }
+
+    // ===== TOAST =====
+    function showToast(text, type = '') {
+        const stack = document.getElementById('toastStack');
+        const el = document.createElement('div');
+        el.className = 'toast' + (type ? ' ' + type : '');
+        el.textContent = text;
+        stack.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 300); }, 4000);
+    }
+
+    // ===== LOG =====
+    function logActivity(kind, text, meta = {}) {
+        state.activityLog.unshift({ id: uid(), ts: nowISO(), kind, text, meta });
+        if (state.activityLog.length > 100) state.activityLog.length = 100;
+        saveState();
+        renderFeed();
+    }
+
+    function renderFeed() {
+        const body = document.getElementById('feedBody');
+        const count = document.getElementById('feedCount');
+        count.textContent = state.activityLog.length + ' shughuli';
+        if (state.activityLog.length === 0) {
+            body.innerHTML = '<div class="receipt-empty" style="padding:10px 0; font-size:12px;">Hakuna shughuli bado.</div>';
+            return;
+        }
+        body.innerHTML = state.activityLog.slice(0, 30).map(item => {
+            const time = new Date(item.ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+            return `<div class="receipt-line kind-${item.kind}">
+                <div class="rl-top"><span>${escapeHtml(item.text)}</span><span>${time}</span></div>
+                ${item.meta.sub ? `<div class="rl-meta">${escapeHtml(item.meta.sub)}</div>` : ''}
+            </div>`;
+        }).join('');
+    }
+
+    function escapeHtml(str) {
+        const d = document.createElement('div');
+        d.textContent = str;
+        return d.innerHTML;
+    }
+
+    // ===== NAVIGATION =====
+    function showPage(name) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        const page = document.getElementById('page-' + name);
+        if (page) page.classList.add('active');
+        const tab = document.querySelector(`.nav-tab[data-page="${name}"]`);
+        if (tab) tab.classList.add('active');
+        if (name === 'biashara') renderBiashara();
+        if (name === 'afya') { /* health already rendered */ }
+        if (name === 'ratiba') { renderSchedule(); renderGoals(); }
+        if (name === 'wagonjwa') renderPatientList();
+        if (name === 'malipo') updateTaxEstimate();
+    }
+
+    // ===== MODALS =====
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // ===== BIASHARA =====
+    function renderBiashara() {
+        renderStats();
+        renderSalesTable();
+        renderExpenseTable();
+        renderStockTable();
+        updateTaxEstimate();
+    }
+
+    function renderStats() {
+        const todaySales = state.sales.filter(s => isToday(s.dateISO));
+        const todayExpenses = state.expenses.filter(e => isToday(e.dateISO));
+        const salesTotal = todaySales.reduce((a, s) => a + s.total, 0);
+        const expTotal = todayExpenses.reduce((a, e) => a + e.amount, 0);
+        const profit = salesTotal - expTotal;
+
+        document.getElementById('statMauzo').textContent = 'Tsh ' + fmtMoney(salesTotal);
+        document.getElementById('statMatumizi').textContent = 'Tsh ' + fmtMoney(expTotal);
+        document.getElementById('statPatients').textContent = state.patients.length;
+
+        const allSales = state.sales.reduce((a, s) => a + s.total, 0);
+        const allExp = state.expenses.reduce((a, e) => a + e.amount, 0);
+        document.getElementById('totalSales').textContent = 'Tsh ' + fmtMoney(allSales);
+        document.getElementById('totalExpenses').textContent = 'Tsh ' + fmtMoney(allExp);
+        const totalProfit = allSales - allExp;
+        document.getElementById('totalProfit').textContent = 'Tsh ' + fmtMoney(totalProfit);
+        document.getElementById('totalProfit').style.color = totalProfit >= 0 ? 'var(--green)' : 'var(--red)';
+    }
+
+    function renderSalesTable() {
+        const body = document.getElementById('salesTableBody');
+        const empty = document.getElementById('salesEmpty');
+        const list = [...state.sales].sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
+        if (list.length === 0) { body.innerHTML = ''; empty.style.display = 'block'; return; }
+        empty.style.display = 'none';
+        body.innerHTML = list.slice(0, 20).map(s => {
+            const items = s.items.map(i => i.name + 'x' + i.qty).join(', ');
+            return `<tr>
+                <td class="mono">#${s.seriesNo}</td>
+                <td>${escapeHtml(s.customerName || '-')}</td>
+                <td>${escapeHtml(items)}</td>
+                <td class="mono">Tsh ${fmtMoney(s.total)}</td>
+                <td><span class="badge ${s.status === 'paid' ? 'badge-paid' : 'badge-unpaid'}">${s.status === 'paid' ? '✓' : '✗'}</span></td>
+                <td><button class="btn btn-ghost btn-sm" onclick="viewReceipt('${s.id}')">🧾</button></td>
+            </tr>`;
+        }).join('');
+    }
+
+    function renderExpenseTable() {
+        const body = document.getElementById('expenseTableBody');
+        const empty = document.getElementById('expenseEmpty');
+        const list = [...state.expenses].sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
+        if (list.length === 0) { body.innerHTML = ''; empty.style.display = 'block'; return; }
+        empty.style.display = 'none';
+        body.innerHTML = list.slice(0, 20).map(e => {
+            const d = new Date(e.dateISO);
+            return `<tr>
+                <td class="mono">${d.toLocaleDateString('en-GB')}</td>
+                <td>${escapeHtml(e.desc)}</td>
+                <td class="mono" style="color:var(--gold);">Tsh ${fmtMoney(e.amount)}</td>
+                <td><button class="btn btn-red btn-sm" onclick="deleteExpense('${e.id}')">✕</button></td>
+            </tr>`;
+        }).join('');
+    }
+
+    function renderStockTable() {
+        const body = document.getElementById('stockTableBody');
+        const empty = document.getElementById('stockEmpty');
+        const keys = Object.keys(state.stocks);
+        if (keys.length === 0) { body.innerHTML = ''; empty.style.display = 'block'; return; }
+        empty.style.display = 'none';
+        body.innerHTML = keys.map(key => {
+            const s = state.stocks[key];
+            return `<tr>
+                <td>${escapeHtml(key)}</td>
+                <td>${s.idadi}</td>
+                <td>Tsh ${fmtMoney(s.bei)}</td>
+                <td><button class="btn btn-red btn-sm" onclick="deleteStock('${key}')">✕</button></td>
+            </tr>`;
+        }).join('');
+    }
+
+    // ===== SALES =====
+    function confirmSale() {
+        const customer = document.getElementById('saleCustomer').value.trim() || 'Mteja';
+        const item = document.getElementById('saleItem').value.trim().toLowerCase();
+        const qty = parseInt(document.getElementById('saleQty').value) || 1;
+        const price = parseInt(document.getElementById('salePrice').value) || 0;
+        const status = document.getElementById('saleStatus').value;
+
+        if (!item) { showToast('Andika jina la bidhaa', 'warn'); return; }
+        if (price <= 0) { showToast('Ingiza bei sahihi', 'warn'); return; }
+
+        // Check stock
+        if (state.stocks[item]) {
+            if (state.stocks[item].idadi < qty) {
+                showToast(`Stoki ya ${item} ina ${state.stocks[item].idadi} tu`, 'warn');
+                return;
+            }
+            state.stocks[item].idadi -= qty;
+        } else {
+            showToast(`Bidhaa "${item}" haipo kwenye stoki. Ongeza kwanza.`, 'warn');
+            return;
+        }
+
+        const total = price * qty;
+        state.saleCounter += 1;
+        const sale = {
+            id: uid(),
+            seriesNo: state.saleCounter,
+            dateISO: nowISO(),
+            customerName: customer,
+            items: [{ name: item, qty, price }],
+            total: total,
+            status: status
+        };
+        state.sales.push(sale);
+        saveState();
+        closeModal('saleModal');
+        renderBiashara();
+        logActivity('sale', `Mauzo: ${item} x${qty}`, { sub: `Tsh ${fmtMoney(total)} - ${customer}` });
+        showToast(`✅ ${item} x${qty} imeuza Tsh ${fmtMoney(total)}`, 'ok');
+        speak(`Nimeuza ${item} vipande ${qty}, jumla Tsh ${fmtMoney(total)}`);
+        // Reset form
+        document.getElementById('saleCustomer').value = '';
+        document.getElementById('saleItem').value = '';
+        document.getElementById('saleQty').value = '1';
+        document.getElementById('salePrice').value = '';
+    }
+
+    // ===== EXPENSES =====
+    function confirmExpense() {
+        const desc = document.getElementById('expenseDesc').value.trim();
+        const amount = parseInt(document.getElementById('expenseAmount').value) || 0;
+        if (!desc || amount <= 0) { showToast('Jaza maelezo na kiasi', 'warn'); return; }
+        state.expenses.push({ id: uid(), dateISO: nowISO(), desc, amount });
+        saveState();
+        closeModal('expenseModal');
+        renderBiashara();
+        logActivity('expense', `Matumizi: ${desc}`, { sub: `Tsh ${fmtMoney(amount)}` });
+        showToast(`💸 ${desc} Tsh ${fmtMoney(amount)}`, 'ok');
+        speak(`Nimeongeza matumizi ya ${desc}, Tsh ${fmtMoney(amount)}`);
+        document.getElementById('expenseDesc').value = '';
+        document.getElementById('expenseAmount').value = '';
+    }
+
+    function deleteExpense(id) {
+        state.expenses = state.expenses.filter(e => e.id !== id);
+        saveState();
+        renderExpenseTable();
+        renderStats();
+    }
+
+    // ===== STOCK =====
+    function confirmStock() {
+        const name = document.getElementById('stockName').value.trim().toLowerCase();
+        const qty = parseInt(document.getElementById('stockQty').value) || 0;
+        const price = parseInt(document.getElementById('stockPrice').value) || 0;
+        if (!name || qty <= 0) { showToast('Andika jina na idadi', 'warn'); return; }
+        if (state.stocks[name]) {
+            state.stocks[name].idadi += qty;
+            if (price > 0) state.stocks[name].bei = price;
+        } else {
+            state.stocks[name] = { idadi: qty, bei: price || 0 };
+        }
+        saveState();
+        closeModal('stockModal');
+        renderStockTable();
+        renderStats();
+        logActivity('ai', `Stoki imeongezwa: ${name} x${qty}`);
+        showToast(`✅ ${name} x${qty} imeongezwa`, 'ok');
+        document.getElementById('stockName').value = '';
+        document.getElementById('stockQty').value = '10';
+        document.getElementById('stockPrice').value = '';
+    }
+
+    function deleteStock(key) {
+        if (!confirm(`Una uhakika unataka kufuta ${key}?`)) return;
+        delete state.stocks[key];
+        saveState();
+        renderStockTable();
+        renderStats();
+    }
+
+    // ===== RECEIPT =====
+    function viewReceipt(id) {
+        const sale = state.sales.find(s => s.id === id);
+        if (!sale) return;
+        const d = new Date(sale.dateISO);
+        const content = document.getElementById('receiptContent');
+        content.innerHTML = `
+            <div style="text-align:center; font-size:14px; font-weight:700;">Risiti #${sale.seriesNo}</div>
+            <div style="text-align:center; font-size:10px; color:#777;">${d.toLocaleDateString('en-GB')} ${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</div>
+            <hr style="border-top:1px dashed #999; margin:6px 0;">
+            <div style="display:flex; justify-content:space-between;"><span>Mteja:</span><span>${escapeHtml(sale.customerName || '-')}</span></div>
+            ${sale.items.map(i => `<div style="display:flex; justify-content:space-between;"><span>${escapeHtml(i.name)} x${i.qty}</span><span>Tsh ${fmtMoney(i.price*i.qty)}</span></div>`).join('')}
+            <hr style="border-top:1px dashed #999; margin:6px 0;">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px;"><span>JUMLA</span><span>Tsh ${fmtMoney(sale.total)}</span></div>
+            <div style="display:flex; justify-content:space-between; font-size:10px; margin-top:4px;"><span>Hali:</span><span style="font-weight:700; color:${sale.status === 'paid' ? '#2e7d32' : '#c62828'};">${sale.status === 'paid' ? 'IMELIPIWA' : 'HAIJALIPIWA'}</span></div>
+            <hr style="border-top:1px dashed #999; margin:6px 0;">
+            <div style="text-align:center; font-size:9px; color:#777;">Asante kwa kununua nasi</div>
+        `;
+        content.dataset.saleId = id;
+        openModal('receiptModal');
+    }
+
+    function printReceipt() {
+        const content = document.getElementById('receiptContent');
+        if (!content) return;
+        const win = window.open('', '_blank');
+        win.document.write(`
+            <html><head><title>Risiti</title>
+            <style>body{font-family:'Courier New',monospace; padding:20px; background:#fff; color:#000;} .receipt{max-width:300px; margin:0 auto;}</style>
+            </head><body><div class="receipt">${content.innerHTML}</div></body></html>
+        `);
+        win.document.close();
+        win.print();
+    }
+
+    // ===== TAX =====
+    function updateTaxEstimate() {
+        const allSales = state.sales.reduce((a, s) => a + s.total, 0);
+        const tax = Math.round(allSales * 0.05);
+        document.getElementById('taxSales').textContent = 'Tsh ' + fmtMoney(allSales);
+        document.getElementById('taxAmount').textContent = 'Tsh ' + fmtMoney(tax);
+        document.getElementById('taxStatus').textContent = allSales > 0 ? '✓ Halali' : '⚪ Hakuna mauzo';
+        document.getElementById('taxStatus').style.color = allSales > 0 ? 'var(--green)' : 'var(--text-faint)';
+    }
+
+    function generateControlNumber() {
+        const allSales = state.sales.reduce((a, s) => a + s.total, 0);
+        if (allSales === 0) { showToast('Hakuna mauzo ya kukadiria kodi', 'warn'); return; }
+        const code = 'TIN' + Date.now().toString().slice(-6);
+        showToast(`🔢 Control Number: ${code}`, 'ok');
+        speak(`Control number yako ni ${code}`);
+    }
+
+    // ===== REGISTER BUSINESS =====
+    function registerBusiness() {
+        const name = document.getElementById('bizName').value.trim();
+        const nida = document.getElementById('bizNida').value.trim();
+        const mpesa = document.getElementById('bizMpesa').value.trim();
+        if (!name || !nida || !mpesa) { showToast('Jaza taarifa zote', 'warn'); return; }
+        showToast(`✅ Biashara "${name}" imesajiliwa! TIN: TIN-${Date.now().toString().slice(-6)}`, 'ok');
+        speak(`Biashara yako "${name}" imesajiliwa kwa mafanikio`);
+        logActivity('ai', `Biashara imesajiliwa: ${name}`);
+    }
+
+    function addPaymentCard() {
+        const cards = ['Airtel Money', 'Halopesa', 'T-Pesa'];
+        const pick = cards[Math.floor(Math.random() * cards.length)];
+        showToast(`💳 ${pick} imeongezwa`, 'ok');
+    }
+
+    // ============================================================
+    // HEALTH SYSTEM (Electrobolism)
+    // ============================================================
+
+    let healthPads = {};
+    let healthPadCount = 0;
+    let healthScanTimer = null;
+    let healthScanning = false;
+    let healthPatient = null;
+
+    const padNamesHealth = {
+        head: 'padHead',
+        leftShoulder: 'padLeftShoulder',
+        rightShoulder: 'padRightShoulder',
+        stomach: 'padStomach',
+        leftLeg: 'padLeftLeg',
+        rightLeg: 'padRightLeg'
+    };
+
+    function togglePad(padId) {
+        const el = document.querySelector(`.pad-point[data-pad="${padId}"]`);
+        if (!el) return;
+        const isConnected = el.classList.contains('connected');
+        if (isConnected) {
+            el.classList.remove('connected');
+            healthPads[padId] = false;
+            document.getElementById(padNamesHealth[padId]).classList.remove('connected');
+            healthPadCount--;
+        } else {
+            el.classList.add('connected');
+            healthPads[padId] = true;
+            document.getElementById(padNamesHealth[padId]).classList.add('connected');
+            healthPadCount++;
+        }
+        document.getElementById('padCount').textContent = healthPadCount + '/6';
+        document.getElementById('btnConnectPads').disabled = healthPadCount < 6;
+    }
+
+    function resetPadsHealth() {
+        document.querySelectorAll('.pad-point').forEach(el => el.classList.remove('connected'));
+        Object.keys(healthPads).forEach(k => healthPads[k] = false);
+        document.querySelectorAll('.pad-status-grid .pad-item').forEach(el => el.classList.remove('connected'));
+        healthPadCount = 0;
+        document.getElementById('padCount').textContent = '0/6';
+        document.getElementById('btnConnectPads').disabled = true;
+    }
+
+    function confirmPadsHealth() {
+        if (healthPadCount < 6) {
+            showToast('Unganisha padi zote sita', 'warn');
+            return;
+        }
+        document.getElementById('healthStepPads').style.display = 'none';
+        document.getElementById('healthStepInfo').style.display = 'block';
+        logActivity('ai', 'Padi zimeunganishwa', { sub: 'Mgonjwa tayari' });
+        speak('Padi zimeunganishwa. Ingiza taarifa za mgonjwa.');
+    }
+
+    function startHealthScan() {
+        const name = document.getElementById('healthName').value.trim();
+        if (!name) { showToast('Ingiza jina la mgonjwa', 'warn'); return; }
+
+        healthPatient = {
+            name: name,
+            dob: document.getElementById('healthDob').value,
+            month: parseInt(document.getElementById('healthMonth').value),
+            gender: document.getElementById('healthGender').value,
+            phone: document.getElementById('healthPhone').value,
+            history: document.getElementById('healthHistory').value,
+            date: nowISO()
+        };
+
+        document.getElementById('healthStepInfo').style.display = 'none';
+        document.getElementById('healthStepScan').style.display = 'block';
+        healthScanning = true;
+
+        const logContainer = document.getElementById('scanLog');
+        logContainer.innerHTML = '';
+        const scanMessages = [
+            '⚡ Mfumo wa electrostimulation umeanzishwa...',
+            '🔍 Inachunguza viungo vya mwili...',
+            '🧬 Inachambua muundo wa seli...',
+            '📊 Inalinganisha na data ya zodiak...',
+            '🔄 Inachakata taarifa za umri...',
+            '✅ Uchambuzi unakamilika...'
+        ];
+
+        let step = 0;
+        let pct = 0;
+        if (healthScanTimer) clearInterval(healthScanTimer);
+
+        healthScanTimer = setInterval(() => {
+            pct += 1 + Math.random() * 2;
+            if (pct > 100) pct = 100;
+            document.getElementById('scanFill').style.width = pct + '%';
+            document.getElementById('scanPercent').textContent = Math.round(pct) + '%';
+
+            if (pct % 15 < 5 && step < scanMessages.length) {
+                const msg = scanMessages[step];
+                const line = document.createElement('div');
+                line.textContent = msg;
+                line.style.color = 'var(--blue)';
+                logContainer.appendChild(line);
+                logContainer.scrollTop = logContainer.scrollHeight;
+                step++;
+            }
+
+            if (pct >= 100) {
+                clearInterval(healthScanTimer);
+                healthScanning = false;
+                generateHealthResults();
+                document.getElementById('healthStepScan').style.display = 'none';
+                document.getElementById('healthStepResults').style.display = 'block';
+                speak('Uchambuzi umekamilika');
+                logActivity('ai', `Uchambuzi wa afya: ${healthPatient.name}`, { sub: 'Umekamilika' });
+            }
+        }, 150);
+    }
+
+    function cancelHealthScan() {
+        if (healthScanTimer) clearInterval(healthScanTimer);
+        healthScanning = false;
+        document.getElementById('healthStepScan').style.display = 'none';
+        document.getElementById('healthStepInfo').style.display = 'block';
+        showToast('Uchambuzi umeghairiwa', 'warn');
+    }
+
+    function generateHealthResults() {
+        const month = healthPatient.month || 4;
+        const dob = new Date(healthPatient.dob);
+        const today = new Date();
+        let age = today.getFullYear() - dob.getFullYear();
+        if (today.getMonth() < dob.getMonth() || (today.getMonth() === dob.getMonth() && today.getDate() < dob.getDate())) age--;
+
+        // Zodiac data
+        const zodiacNames = ['Kondoo', 'Ng\'ombe', 'Mapacha', 'Kaa', 'Simba', 'Msichana', 'Mizani', 'Nge', 'Upinde', 'Mbuzi', 'Ndoo', 'Samaki'];
+        const zodiacIssues = [
+            ['Kichwa', 'Ubongo', 'Macho'],
+            ['Shingo', 'Koo', 'Mapafu'],
+            ['Mabega', 'Mikono', 'Mapafu'],
+            ['Tumbo', 'Ini', 'Matumbo'],
+            ['Moyo', 'Mgongo', 'Ini'],
+            ['Matumbo', 'Utumbo mwembamba'],
+            ['Figo', 'Mgongo', 'Tumbo'],
+            ['Viungo vya uzazi', 'Tumbo'],
+            ['Makalio', 'Viungo vya uzazi'],
+            ['Mifupa', 'Magoti', 'Ngozi'],
+            ['Miguu', 'Damu', 'Mishipa'],
+            ['Miguu', 'Macho', 'Ini']
+        ];
+        const idx = (month - 1) % 12;
+        const zName = zodiacNames[idx];
+        const issues = zodiacIssues[idx];
+
+        // Age risks
+        let ageRisk = 'Hatari za kawaida';
+        if (age < 5) ageRisk = 'Dalili za kuzaliwa, mzio, magonjwa ya utotoni';
+        else if (age < 13) ageRisk = 'Maambukizi, mzio, magonjwa ya shule';
+        else if (age < 20) ageRisk = 'Mabadiliko ya homoni, chunusi, matatizo ya kisaikolojia';
+        else if (age < 36) ageRisk = 'Ujauzito, magonjwa ya zinaa, matatizo ya homoni';
+        else if (age < 51) ageRisk = 'Shinikizo la damu, kisukari, magonjwa ya moyo';
+        else if (age < 66) ageRisk = 'Kansa, ugonjwa wa moyo, kisukari, arthritis';
+        else ageRisk = 'Alzheimer, osteoporosis, kansa';
+
+        const recommendations = [
+            'Kula vyakula vyenye vitamini A, C, na E',
+            'Kunywa maji lita 2-3 kwa siku',
+            'Lala masaa 7-8 kwa siku',
+            'Epuka mafuta na sukari nyingi',
+            'Fanya mazoezi dakika 30 kwa siku'
+        ];
+
+        const container = document.getElementById('healthResultsContainer');
+        container.innerHTML = `
+            <div class="result-card">
+                <div class="title">👤 Mgonjwa</div>
+                <div class="content"><strong>${healthPatient.name}</strong> • ${healthPatient.gender === 'M' ? 'Me' : 'Ke'} • Umri ${age} • Mwezi ${month}</div>
+            </div>
+            <div class="result-card">
+                <div class="title">🕌 Zodiak</div>
+                <div class="content"><span class="highlight-gold">${zName}</span> — Maeneo: ${issues.join(', ')}</div>
+            </div>
+            <div class="result-card">
+                <div class="title">⚠️ Hatari za Umri</div>
+                <div class="content">${ageRisk}</div>
+            </div>
+            <div class="result-card">
+                <div class="title">🎯 Maeneo Yanayolengwa</div>
+                <div class="content"><ul>${issues.map(i => `<li><span class="highlight-red">${i}</span></li>`).join('')}</ul></div>
+            </div>
+            <div class="result-card">
+                <div class="title">💡 Mapendekezo</div>
+                <div class="content"><ul>${recommendations.map(r => `<li><span class="highlight-green">${r}</span></li>`).join('')}</ul></div>
+            </div>
+        `;
+        healthPatient.results = { zName, issues, ageRisk, recommendations, age, month };
+    }
+
+    function saveHealthPatient() {
+        if (!healthPatient) { showToast('Hakuna mgonjwa wa kuhifadhi', 'warn'); return; }
+        state.patients.push({
+            ...healthPatient,
+            id: uid(),
+            scanDate: nowISO()
+        });
+        saveState();
+        renderPatientList();
+        showToast(`✅ ${healthPatient.name} amehifadhiwa`, 'ok');
+        speak(`${healthPatient.name} amehifadhiwa kwenye kumbukumbu`);
+        logActivity('ai', `Mgonjwa amehifadhiwa: ${healthPatient.name}`);
+        resetHealthScan();
+        showPage('wagonjwa');
+    }
+
+    function resetHealthScan() {
+        if (healthScanTimer) clearInterval(healthScanTimer);
+        healthScanning = false;
+        healthPatient = null;
+        document.getElementById('healthStepPads').style.display = 'block';
+        document.getElementById('healthStepInfo').style.display = 'none';
+        document.getElementById('healthStepScan').style.display = 'none';
+        document.getElementById('healthStepResults').style.display = 'none';
+        resetPadsHealth();
+        document.getElementById('healthName').value = '';
+        document.getElementById('healthDob').value = '';
+        document.getElementById('healthPhone').value = '';
+        document.getElementById('healthHistory').value = '';
+    }
+
+    // ===== PATIENT LIST =====
+    function renderPatientList() {
+        const list = document.getElementById('patientList');
+        const empty = document.getElementById('patientEmpty');
+        if (state.patients.length === 0) { list.innerHTML = ''; empty.style.display = 'block'; return; }
+        empty.style.display = 'none';
+        list.innerHTML = state.patients.slice().reverse().map(p => `
+            <div class="result-card" style="cursor:pointer;" onclick="viewPatient('${p.id || p.name}')">
+                <div class="flex-between">
+                    <span><strong>${escapeHtml(p.name)}</strong> <span class="text-dim" style="font-size:10px;">${p.results ? p.results.zName : ''}</span></span>
+                    <span style="font-size:10px; color:var(--text-faint);">${new Date(p.scanDate || p.date).toLocaleDateString('en-GB')}</span>
+                </div>
+                <div style="font-size:11px; color:var(--text-dim);">Umri ${p.results?.age || '?'} • ${p.gender === 'M' ? 'Me' : 'Ke'}</div>
+            </div>
+        `).join('');
+    }
+
+    function viewPatient(id) {
+        const p = state.patients.find(p => p.id === id || p.name === id);
+        if (!p) return;
+        const results = p.results || {};
+        showToast(`👤 ${p.name} - ${results.zName || 'Hakuna matokeo'}`, 'ok');
+    }
+
+    // ============================================================
+    // SCHEDULE & GOALS
+    // ============================================================
+
+    function renderSchedule() {
+        const list = document.getElementById('scheduleList');
+        const empty = document.getElementById('scheduleEmpty');
+        const today = todayKey();
+        const items = state.schedule.filter(s => s.dateKey === today).sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+        if (items.length === 0) { list.innerHTML = ''; empty.style.display = 'block'; return; }
+        empty.style.display = 'none';
+        list.innerHTML = items.map(item => `
+            <div class="sched-row ${item.done ? 'done' : ''}">
+                <div class="sched-check ${item.done ? 'checked' : ''}" onclick="toggleSchedule('${item.id}')">
+                    ${item.done ? '✓' : ''}
+                </div>
+                <div class="sched-task">${escapeHtml(item.task)}</div>
+                ${item.time ? `<div class="sched-time">${item.time}</div>` : ''}
+                <button class="btn btn-red btn-sm" onclick="deleteSchedule('${item.id}')" style="padding:2px 6px; font-size:9px;">✕</button>
+            </div>
+        `).join('');
+    }
+
+    function confirmSchedule() {
+        const task = document.getElementById('schedTask').value.trim();
+        const time = document.getElementById('schedTime').value;
+        if (!task) { showToast('Andika kazi', 'warn'); return; }
+        state.schedule.push({ id: uid(), dateKey: todayKey(), task, time: time || null, done: false });
+        saveState();
+        closeModal('scheduleModal');
+        renderSchedule();
+        logActivity('ai', `Kazi imeongezwa: ${task}`);
+        showToast(`✅ "${task}" imeongezwa`, 'ok');
+        document.getElementById('schedTask').value = '';
+        document.getElementById('schedTime').value = '';
+    }
+
+    function toggleSchedule(id) {
+        const item = state.schedule.find(s => s.id === id);
+        if (!item) return;
+        item.done = !item.done;
+        saveState();
+        renderSchedule();
+        if (item.done) speak(`Hongera, umemaliza kazi: ${item.task}`);
+    }
+
+    function deleteSchedule(id) {
+        state.schedule = state.schedule.filter(s => s.id !== id);
+        saveState();
+        renderSchedule();
+    }
+
+    // ===== GOALS =====
+    function renderGoals() {
+        const list = document.getElementById('goalsList');
+        const empty = document.getElementById('goalsEmpty');
+        if (state.goals.length === 0) { list.innerHTML = ''; empty.style.display = 'block'; return; }
+        empty.style.display = 'none';
+        list.innerHTML = state.goals.slice().sort((a, b) => a.done - b.done).map(g => `
+            <div class="sched-row ${g.done ? 'done' : ''}" style="flex-direction:column; align-items:stretch; gap:4px;">
+                <div class="flex-between">
+                    <div class="sched-task">${g.done ? '✅ ' : '🎯 '}${escapeHtml(g.name)}</div>
+                    <div>
+                        <button class="btn ${g.done ? 'btn-ghost' : 'btn-green'} btn-sm" onclick="toggleGoal('${g.id}')" style="padding:2px 8px; font-size:9px;">${g.done ? 'Tengua' : 'Kamilisha'}</button>
+                        <button class="btn btn-red btn-sm" onclick="deleteGoal('${g.id}')" style="padding:2px 6px; font-size:9px;">✕</button>
+                    </div>
+                </div>
+                ${g.deadline ? `<div style="font-size:9px; color:var(--text-faint);">Tarehe: ${new Date(g.deadline).toLocaleDateString('en-GB')}</div>` : ''}
+            </div>
+        `).join('');
+    }
+
+    function confirmGoal() {
+        const name = document.getElementById('goalName').value.trim();
+        const deadline = document.getElementById('goalDeadline').value;
+        if (!name) { showToast('Andika lengo', 'warn'); return; }
+        state.goals.push({ id: uid(), name, deadline: deadline || null, done: false, created: nowISO() });
+        saveState();
+        closeModal('goalModal');
+        renderGoals();
+        logActivity('ai', `Lengo limeongezwa: ${name}`);
+        showToast(`🎯 "${name}" limeongezwa`, 'ok');
+        document.getElementById('goalName').value = '';
+        document.getElementById('goalDeadline').value = '';
+    }
+
+    function toggleGoal(id) {
+        const g = state.goals.find(x => x.id === id);
+        if (!g) return;
+        g.done = !g.done;
+        saveState();
+        renderGoals();
+        if (g.done) speak(`Hongera kwa kukamilisha lengo: ${g.name}`);
+    }
+
+    function deleteGoal(id) {
+        state.goals = state.goals.filter(g => g.id !== id);
+        saveState();
+        renderGoals();
+    }
+
+    // ============================================================
+    // VOICE SYSTEM
+    // ============================================================
+
+    let recognition = null;
+    let isListening = false;
+    let isSpeaking = false;
+    let availableVoices = [];
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+        if (!audioCtx) {
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const resume = () => { if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); };
+                document.addEventListener('click', resume);
+                document.addEventListener('touchstart', resume);
+            } catch (e) { console.warn('AudioContext not supported', e); }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+    }
+
+    function loadVoices() {
+        availableVoices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+        populateVoiceSelect();
+    }
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+    }
+
+    function populateVoiceSelect() {
+        const select = document.getElementById('voiceSelect');
+        if (!select) return;
+        const langPrefix = 'sw';
+        let matches = availableVoices.filter(v => v.lang.toLowerCase().startsWith(langPrefix));
+        if (matches.length === 0) matches = availableVoices;
+        const savedURI = state.settings.voiceURI;
+        select.innerHTML = matches.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join('')
+            || `<option value="">Default</option>`;
+        if (savedURI && matches.some(v => v.voiceURI === savedURI)) select.value = savedURI;
+    }
+
+    function onVoiceChange(uri) { state.settings.voiceURI = uri; saveState(); }
+    function onRateChange(val) { state.settings.voiceRate = parseFloat(val); saveState(); }
+
+    function toggleVoicePanel() {
+        const panel = document.getElementById('voicePanel');
+        panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        if (panel.style.display === 'block') {
+            document.getElementById('voiceRateInput').value = state.settings.voiceRate || 0.95;
+            populateVoiceSelect();
+        }
+    }
+
+    function testVoice() {
+        speak('Habari, mimi ni Jawiza. Hii ndiyo sauti yangu.');
+    }
+
+    function pickVoiceFor(lang) {
+        const langPrefix = lang === 'sw' ? 'sw' : 'en';
+        const savedURI = state.settings.voiceURI;
+        if (savedURI) {
+            const saved = availableVoices.find(v => v.voiceURI === savedURI);
+            if (saved && saved.lang.toLowerCase().startsWith(langPrefix)) return saved;
+        }
+        const matches = availableVoices.filter(v => v.lang.toLowerCase().startsWith(langPrefix));
+        if (matches.length === 0) return null;
+        const preferred = matches.find(v => /natural|google|premium|enhanced|neural/i.test(v.name));
+        return preferred || matches[0];
+    }
+
+    function speak(text, opts = {}) {
+        if (!('speechSynthesis' in window)) return;
+        try {
+            window.speechSynthesis.cancel();
+            ensureAudioContext();
+            const utter = new SpeechSynthesisUtterance(text);
+            const targetLang = opts.forceLang || 'sw';
+            utter.lang = targetLang === 'sw' ? 'sw-TZ' : 'en-US';
+            const voice = pickVoiceFor(targetLang);
+            if (voice) utter.voice = voice;
+            utter.rate = opts.rate || state.settings.voiceRate || 0.95;
+            utter.pitch = 1.0;
+            utter.onstart = () => { isSpeaking = true; setOrbState('speaking'); };
+            utter.onend = () => { isSpeaking = false; setOrbState('idle'); };
+            window.speechSynthesis.speak(utter);
+            addDialogue('ai', text);
+        } catch (e) { console.warn('Speech failed', e); }
+    }
+
+    function initSpeechRecognition() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return null;
+        const rec = new SR();
+        rec.continuous = false;
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        rec.lang = 'sw-TZ';
+
+        rec.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            document.getElementById('commandInput').value = transcript;
+            addDialogue('user', transcript);
+            processVoiceCommand(transcript);
+        };
+        rec.onerror = (event) => {
+            isListening = false;
+            setOrbState('idle');
+            if (event.error === 'not-allowed') showToast('Ruhusa ya maikrofoni imekataliwa', 'warn');
+            else if (event.error === 'no-speech') showToast('Sijasikia sauti', 'warn');
+            else showToast('Hitilafu ya sauti', 'warn');
+        };
+        rec.onend = () => { isListening = false; setOrbState('idle'); };
+        return rec;
+    }
+
+    function toggleListening() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { showToast('Kivinjari hakitumii sauti', 'warn'); return; }
+        if (isListening) { recognition && recognition.stop(); isListening = false; setOrbState('idle'); return; }
+        recognition = initSpeechRecognition();
+        if (!recognition) return;
+        try {
+            recognition.start();
+            isListening = true;
+            setOrbState('listening');
+            showToast('🎤 Nakusikiliza...', 'ok');
+        } catch (e) { showToast('Hitilafu ya sauti', 'warn'); }
+    }
+
+    function setOrbState(mode) {
+        const orb = document.getElementById('orbButton');
+        const status = document.getElementById('orbStatus');
+        orb.classList.remove('listening', 'speaking');
+        if (mode === 'listening') {
+            orb.classList.add('listening');
+            status.textContent = 'Nakusikiliza...';
+            status.classList.add('live');
+        } else if (mode === 'speaking') {
+            orb.classList.add('speaking');
+            status.textContent = 'Jawiza anaongea...';
+            status.classList.add('live');
+        } else {
+            status.textContent = 'Bofya kuongea na Jawiza';
+            status.classList.remove('live');
+        }
+    }
+
+    function addDialogue(type, text) {
+        const container = document.getElementById('dialogueContent');
+        const el = document.createElement('div');
+        el.className = 'line ' + type;
+        el.textContent = (type === 'ai' ? '🤖 ' : '👤 ') + text;
+        container.appendChild(el);
+        container.scrollTop = container.scrollHeight;
+        document.getElementById('voiceDialogue').classList.add('active');
+    }
+
+    // ===== VOICE COMMANDS =====
+    function processVoiceCommand(text) {
+        const lower = text.toLowerCase();
+        logActivity('ai', `Amri ya sauti: ${text}`);
+
+        // Sales
+        if (/\b(uza|sold|sell|nimeuza)\b/.test(lower)) {
+            const itemMatch = lower.match(/(uza|sold|sell|nimeuza)\s+([a-z]+)/i);
+            if (itemMatch) {
+                const item = itemMatch[2].toLowerCase();
+                const qty = parseInt(lower.match(/\d+/)?.[0] || '1');
+                const price = 3000; // default
+                if (state.stocks[item]) {
+                    if (state.stocks[item].idadi < qty) {
+                        speak(`Samahani, ${item} ina ${state.stocks[item].idadi} tu`);
+                        return;
+                    }
+                    state.stocks[item].idadi -= qty;
+                    const total = price * qty;
+                    state.saleCounter += 1;
+                    state.sales.push({
+                        id: uid(),
+                        seriesNo: state.saleCounter,
+                        dateISO: nowISO(),
+                        customerName: 'Sauti',
+                        items: [{ name: item, qty, price }],
+                        total: total,
+                        status: 'paid'
+                    });
+                    saveState();
+                    renderBiashara();
+                    speak(`Nimeuza ${item} vipande ${qty}, jumla Tsh ${fmtMoney(total)}`);
+                    logActivity('sale', `Mauzo: ${item} x${qty} (sauti)`, { sub: `Tsh ${fmtMoney(total)}` });
+                    showToast(`✅ ${item} x${qty} imeuza Tsh ${fmtMoney(total)}`, 'ok');
+                } else {
+                    speak(`Sijapata ${item} kwenye stoki. Ongeza kwanza.`);
+                }
+            } else {
+                speak('Niambie unauza nini na kiasi gani.');
+            }
+            return;
+        }
+
+        // Expense
+        if (/\b(matumizi|expense|tumia|spent)\b/.test(lower)) {
+            const amount = parseInt(lower.match(/\d+/)?.[0] || '0');
+            const desc = lower.replace(/\b(matumizi|expense|tumia|spent)\b/g, '').replace(/\d+/g, '').trim() || 'matumizi';
+            if (amount > 0) {
+                state.expenses.push({ id: uid(), dateISO: nowISO(), desc: desc || 'matumizi', amount });
+                saveState();
+                renderBiashara();
+                speak(`Nimeongeza matumizi ya ${desc}, Tsh ${fmtMoney(amount)}`);
+                logActivity('expense', `Matumizi: ${desc} (sauti)`, { sub: `Tsh ${fmtMoney(amount)}` });
+                showToast(`💸 ${desc} Tsh ${fmtMoney(amount)}`, 'ok');
+            } else {
+                speak('Niambie kiasi cha matumizi.');
+            }
+            return;
+        }
+
+        // Report
+        if (/\b(ripoti|report|summary|muhtasari)\b/.test(lower)) {
+            const todaySales = state.sales.filter(s => isToday(s.dateISO));
+            const todayExp = state.expenses.filter(e => isToday(e.dateISO));
+            const salesTotal = todaySales.reduce((a, s) => a + s.total, 0);
+            const expTotal = todayExp.reduce((a, e) => a + e.amount, 0);
+            const profit = salesTotal - expTotal;
+            const msg = `Ripoti ya leo: mauzo Tsh ${fmtMoney(salesTotal)}, matumizi Tsh ${fmtMoney(expTotal)}, faida Tsh ${fmtMoney(profit)}`;
+            speak(msg);
+            logActivity('ai', msg);
+            showPage('biashara');
+            return;
+        }
+
+        // Health scan
+        if (/\b(scan|scan mwili|kipimo|uchambuzi)\b/.test(lower)) {
+            const nameMatch = lower.match(/scan\s+([a-zA-Z]+)/i);
+            if (nameMatch) {
+                document.getElementById('healthName').value = nameMatch[1];
+            }
+            showPage('afya');
+            speak('Nimefungua mfumo wa kipimo cha afya. Weka padi na uanze uchambuzi.');
+            return;
+        }
+
+        // Add schedule
+        if (/\b(ongeza kazi|panga|add task)\b/.test(lower)) {
+            const task = lower.replace(/\b(ongeza kazi|panga|add task)\b/g, '').trim();
+            if (task) {
+                state.schedule.push({ id: uid(), dateKey: todayKey(), task, time: null, done: false });
+                saveState();
+                renderSchedule();
+                speak(`Nimeongeza kazi: ${task}`);
+                logActivity('ai', `Kazi imeongezwa (sauti): ${task}`);
+                showToast(`✅ "${task}" imeongezwa`, 'ok');
+            } else {
+                speak('Niambie kazi unayotaka kuongeza.');
+            }
+            return;
+        }
+
+        // Add goal
+        if (/\b(ongeza lengo|lengo langu)\b/.test(lower)) {
+            const goal = lower.replace(/\b(ongeza lengo|lengo langu)\b/g, '').trim();
+            if (goal) {
+                state.goals.push({ id: uid(), name: goal, deadline: null, done: false, created: nowISO() });
+                saveState();
+                renderGoals();
+                speak(`Nimeongeza lengo: ${goal}`);
+                logActivity('ai', `Lengo limeongezwa (sauti): ${goal}`);
+                showToast(`🎯 "${goal}" limeongezwa`, 'ok');
+            } else {
+                speak('Niambie lengo lako.');
+            }
+            return;
+        }
+
+        // Help / greeting
+        if (/\b(habari|hello|hi|hey|mambo|hujambo)\b/.test(lower)) {
+            speak('Habari, mimi ni Jawiza. Niambie nifanye nini. Unaweza kusema: uza, matumizi, ripoti, scan, ongeza kazi, au ongeza lengo.');
+            return;
+        }
+
+        // Fallback
+        speak('Samahani, sijaelewa. Jaribu: uza, matumizi, ripoti, scan, ongeza kazi, au ongeza lengo.');
+    }
+
+    // ===== TYPED COMMAND =====
+    function fillExample(text) {
+        document.getElementById('commandInput').value = text;
+        document.getElementById('commandInput').focus();
+    }
+
+    function submitTypedCommand() {
+        const input = document.getElementById('commandInput');
+        const text = input.value.trim();
+        if (!text) return;
+        processVoiceCommand(text);
+        input.value = '';
+    }
+
+    document.getElementById('commandInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); submitTypedCommand(); }
+    });
+
+    // ===== CLOCK =====
+    function tickClock() {
+        document.getElementById('clockDisplay').textContent = new Date().toLocaleTimeString('en-GB');
+    }
+    setInterval(tickClock, 1000);
+    tickClock();
+
+    // ===== REMINDER ENGINE =====
+    const REMINDER_INTERVAL = 15000;
+
+    function reminderEngine() {
+        const today = todayKey();
+        const items = state.schedule.filter(s => s.dateKey === today && !s.done);
+
+        if (items.length === 0) return;
+
+        const now = new Date();
+        const currentTime = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+        for (const item of items) {
+            if (!item.time) continue;
+            // Check if within 5 minutes
+            const [h, m] = item.time.split(':').map(Number);
+            const target = new Date();
+            target.setHours(h, m, 0, 0);
+            const diff = target.getTime() - now.getTime();
+
+            if (diff > 0 && diff <= 5 * 60 * 1000) {
+                speak(`Kumbuka: ${item.task} inakaribia saa ${item.time}`);
+                return;
+            }
+            if (diff < 0 && diff > -60 * 60 * 1000) {
+                speak(`Tahadhari: ${item.task} ilipaswa kukamilika saa ${item.time}`);
+                return;
+            }
+        }
+
+        // Random nudge for no-time tasks
+        const noTime = items.filter(i => !i.time);
+        if (noTime.length > 0 && Math.random() < 0.3) {
+            const random = noTime[Math.floor(Math.random() * noTime.length)];
+            speak(`Je, umeshafanya: ${random.task}?`);
+        }
+    }
+
+    setInterval(reminderEngine, REMINDER_INTERVAL);
+
+    // ===== INIT =====
+    function init() {
+        renderStats();
+        renderFeed();
+        renderBiashara();
+        renderSchedule();
+        renderGoals();
+        renderPatientList();
+        updateTaxEstimate();
+        ensureAudioContext();
+        loadVoices();
+
+        // Reset health pads
+        resetPadsHealth();
+
+        // Auto-add sample data if empty
+        if (state.sales.length === 0) {
+            state.sales.push({
+                id: uid(),
+                seriesNo: 1001,
+                dateISO: nowISO(),
+                customerName: 'Juma Hassan',
+                items: [{ name: 'chupa', qty: 2, price: 3000 }],
+                total: 6000,
+                status: 'paid'
+            });
+            state.sales.push({
+                id: uid(),
+                seriesNo: 1002,
+                dateISO: nowISO(),
+                customerName: 'Amina Mwinyi',
+                items: [{ name: 'sementi', qty: 1, price: 15000 }],
+                total: 15000,
+                status: 'unpaid'
+            });
+            state.expenses.push({ id: uid(), dateISO: nowISO(), desc: 'Mafuta ya gari', amount: 5000 });
+            saveState();
+            renderBiashara();
+        }
+
+        console.log('⚡ Jawiza Pro imeanzishwa!');
+        console.log(`📊 Mauzo: ${state.sales.length}, Wagonjwa: ${state.patients.length}`);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+    if (document.readyState !== 'loading') init();
+</script>
+
+</body>
+</html>
